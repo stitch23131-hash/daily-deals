@@ -18,47 +18,113 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 14px 48px;
+      padding: 14px 12px 48px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
     .wrap { max-width: 560px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 18px; }
-    h1 { font-size: 1.35rem; margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    header { text-align: center; margin-bottom: 12px; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.82rem; margin: 0; }
+    .webview-bar {
+      display: none;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .wv-btn {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #14161a;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, #1d2233 0%, #171a24 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 22px rgba(250, 204, 21, 0.12);
+    }
+    .hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #14161a;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hero-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 5px; }
+    .hero-note { font-size: 0.82rem; color: #cbd5e1; margin-bottom: 11px; }
+    .hero-actions { display: flex; gap: 8px; align-items: center; }
+    .hero-cta {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #14161a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 11px 12px;
+      border-radius: 12px;
+    }
+    .code-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .code-strip::-webkit-scrollbar { display: none; }
+    .code-jump {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .code-jump.active { border-color: var(--accent); color: var(--accent); background: rgba(250, 204, 21, 0.12); }
     .search-box {
       width: 100%;
-      padding: 12px 14px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 14px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
       outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
-    .tip-bar {
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fde68a;
-      font-size: 0.82rem;
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .filters { display: flex; gap: 8px; margin-bottom: 14px; }
+    .filters { display: flex; gap: 8px; margin-bottom: 12px; }
     .f-btn {
       flex: 1;
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -68,20 +134,29 @@
       background: rgba(250, 204, 21, 0.12);
     }
     .card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      transition: transform .12s ease, border-color .12s ease;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      transition: border-color .15s ease, box-shadow .15s ease;
     }
-    .card:hover { transform: translateY(-1px); border-color: var(--accent); }
-    .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+    }
+    .card-link { display: block; text-decoration: none; color: inherit; }
+    .card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .code-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+    }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -90,54 +165,143 @@
     .badge-shopee { background: var(--shopee); }
     .badge-coupang { background: var(--coupang); }
     .badge-new {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(250, 204, 21, 0.18);
       color: var(--accent);
     }
-    .price { margin-left: auto; font-weight: 700; color: var(--accent); font-size: 0.95rem; }
-    .title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
-    .cta { color: #e5e7eb; font-weight: 600; }
-    footer { text-align: center; margin-top: 24px; font-size: 0.76rem; color: var(--muted); }
+    .price { margin-left: auto; font-weight: 800; color: var(--accent); font-size: 0.94rem; }
+    .title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .card-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .foot-right { display: flex; align-items: center; gap: 8px; }
+    .copy-mini {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: #d1d5db;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cta { color: var(--accent); font-weight: 700; text-decoration: none; }
+    footer { text-align: center; margin-top: 22px; font-size: 0.74rem; color: var(--muted); }
     .empty { text-align: center; color: var(--muted); padding: 28px 0; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 99;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>🛒 每日實測好物傳送門</h1>
-      <p class="sub">影片看到的商品直接點下方或搜尋關鍵字（更新：2026-12-26 20:19）</p>
+      <h1>🛒 分潤仔｜實測好物傳送門</h1>
+      <p class="sub">照影片編號直接點，不用打字找（更新：2026-12-27 00:21）</p>
     </header>
-    <div class="tip-bar">💡 若點賣場無法開啟 App，請點右上角「⋯」改用 Safari / Chrome 開啟</div>
-    <input id="q" class="search-box" type="search" placeholder="🔍 搜尋商品名稱（如：除螨機、保護貼、貓砂）" />
+
+    <div id="wvBar" class="webview-bar"></div>
+
+    
+    <section class="hero-card" id="item-07" data-code="07">
+      <div class="hero-top">
+        <span class="hero-label">🎬 最新影片同款</span>
+        <span class="code-pill">#07</span>
+        <span class="badge badge-coupang">酷澎</span>
+        <span class="price">$184</span>
+      </div>
+      <div class="hero-title">3M Scotch-Brite 百利 細緻餐具/茶杯專用 菜瓜布</div>
+      <div class="hero-note">去茶垢不傷杯盤｜酷澎滿 $490 火箭速配隔天到</div>
+      <div class="hero-actions">
+        <a class="hero-cta" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3" rel="noopener noreferrer">👉 直接前往酷澎看優惠 →</a>
+        <button type="button" class="copy-mini" data-copy="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3" title="複製賣場連結">📋 複製</button>
+      </div>
+    </section>
+
+    <div class="code-strip" id="codeStrip">
+      <button type="button" class="code-jump" data-jump="07">#07 菜瓜布</button>
+      <button type="button" class="code-jump" data-jump="06">#06 發熱被</button>
+      <button type="button" class="code-jump" data-jump="05">#05 暖暖包</button>
+      <button type="button" class="code-jump" data-jump="04">#04 除螨機</button>
+      <button type="button" class="code-jump" data-jump="03">#03 洗髮精</button>
+      <button type="button" class="code-jump" data-jump="02">#02 保護貼</button>
+      <button type="button" class="code-jump" data-jump="01">#01 貓砂</button>
+    </div>
+
+    <input id="q" class="search-box" type="search" placeholder="🔍 輸入編號（如 07）或關鍵字搜尋" />
     <div class="filters">
       <button type="button" class="f-btn active" data-filter="all">全部</button>
+      <button type="button" class="f-btn" data-filter="coupang">🔵 酷澎隔日到</button>
       <button type="button" class="f-btn" data-filter="shopee">🟠 只看蝦皮</button>
-      <button type="button" class="f-btn" data-filter="coupang">🔵 只看酷澎</button>
     </div>
+
     <div id="list">
-      <a class="card" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3" target="_blank" rel="noopener noreferrer" data-title="3m scotch-brite 百利 細緻餐具/茶杯專用 抗" data-platform="coupang">  <div class="card-top">    <span class="badge badge-coupang">酷澎</span>    <span class="badge-new">最新推薦</span>    <span class="price">$184</span>  </div>  <div class="title">3M Scotch-Brite 百利 細緻餐具/茶杯專用 抗</div>  <div class="card-foot">    <span class="date">12/26 20:19</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://s.shopee.tw/4qI4m0lzAS" target="_blank" rel="noopener noreferrer" data-title="石墨烯發熱被" data-platform="shopee">  <div class="card-top">    <span class="badge badge-shopee">蝦皮</span>        <span class="price">優惠中</span>  </div>  <div class="title">石墨烯發熱被</div>  <div class="card-foot">    <span class="date">12/26 11:19</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-b53010e86a1ceade&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704%26traceid%3DV0-113-b53010e86a1ceade%26pt%3D0%26slot%3D2" target="_blank" rel="noopener noreferrer" data-title="kobayashi 小林製藥 桐灰 日本製 手握式 小白兔暖" data-platform="coupang">  <div class="card-top">    <span class="badge badge-coupang">酷澎</span>        <span class="price">$285</span>  </div>  <div class="title">KOBAYASHI 小林製藥 桐灰 日本製 手握式 小白兔暖</div>  <div class="card-foot">    <span class="date">12/25 20:19</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://s.shopee.tw/9ARBQjWmEC" target="_blank" rel="noopener noreferrer" data-title="除螨機" data-platform="shopee">  <div class="card-top">    <span class="badge badge-shopee">蝦皮</span>        <span class="price">優惠中</span>  </div>  <div class="title">除螨機</div>  <div class="card-foot">    <span class="date">12/25 11:18</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-e26ffa4987afb287&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930%26traceid%3DV0-113-e26ffa4987afb287%26pt%3D0%26slot%3D3" target="_blank" rel="noopener noreferrer" data-title="台塑生醫 dr&#x27;s formula 第三代 髮根強化洗髮精" data-platform="coupang">  <div class="card-top">    <span class="badge badge-coupang">酷澎</span>        <span class="price"></span>  </div>  <div class="title">台塑生醫 Dr&#x27;s Formula 第三代 髮根強化洗髮精</div>  <div class="card-foot">    <span class="date">12/24 20:28</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://s.shopee.tw/3Vmog5FjUk" target="_blank" rel="noopener noreferrer" data-title="保護貼 玻璃貼" data-platform="shopee">  <div class="card-top">    <span class="badge badge-shopee">蝦皮</span>        <span class="price">優惠中</span>  </div>  <div class="title">保護貼 玻璃貼</div>  <div class="card-foot">    <span class="date">12/24 15:02</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
-<a class="card" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-1b5bddf97b89e7cf&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411%26traceid%3DV0-113-1b5bddf97b89e7cf%26pt%3D0%26slot%3D2" target="_blank" rel="noopener noreferrer" data-title="咪咪貓砂 cat litter 天然 可沖馬桶" data-platform="coupang">  <div class="card-top">    <span class="badge badge-coupang">酷澎</span>        <span class="price"></span>  </div>  <div class="title">咪咪貓砂 CAT LITTER 天然 可沖馬桶</div>  <div class="card-foot">    <span class="date">12/24 15:02</span>    <span class="cta">前往賣場看最新優惠 →</span>  </div></a>
+      <div class="card" id="card-07" data-code="07" data-title="#07 07 3m scotch-brite 百利 細緻餐具/茶杯專用 菜瓜布 菜瓜布" data-platform="coupang">  <a class="card-link" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#07</span>      <span class="badge badge-coupang">酷澎</span>      <span class="badge-new">最新</span>      <span class="price">$184</span>    </div>    <div class="title">3M Scotch-Brite 百利 細緻餐具/茶杯專用 菜瓜布</div>    <div class="card-note">去茶垢不傷杯盤｜酷澎滿 $490 火箭速配隔天到</div>  </a>  <div class="card-foot">    <span class="date">12/26 20:19</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3">📋 複製連結</button>      <a class="cta" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-fc0b965262b21f81&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D460238100594688%26itemId%3D460659481362440%26vendorItemId%3D460659481329664%26traceid%3DV0-113-fc0b965262b21f81%26pt%3D0%26slot%3D3" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-06" data-code="06" data-title="#06 06 石墨烯發熱被 發熱被" data-platform="shopee">  <a class="card-link" href="https://s.shopee.tw/4qI4m0lzAS" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#06</span>      <span class="badge badge-shopee">蝦皮</span>            <span class="price">點看即時優惠</span>    </div>    <div class="title">石墨烯發熱被</div>    <div class="card-note">寒流升溫有感不壓身｜蝦皮點看當下頁面價</div>  </a>  <div class="card-foot">    <span class="date">12/26 11:19</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://s.shopee.tw/4qI4m0lzAS">📋 複製連結</button>      <a class="cta" href="https://s.shopee.tw/4qI4m0lzAS" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-05" data-code="05" data-title="#05 05 kobayashi 小林製藥 桐灰 日本製 手握式 小白兔暖暖包 暖暖包" data-platform="coupang">  <a class="card-link" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-b53010e86a1ceade&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704%26traceid%3DV0-113-b53010e86a1ceade%26pt%3D0%26slot%3D2" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#05</span>      <span class="badge badge-coupang">酷澎</span>            <span class="price">$285</span>    </div>    <div class="title">KOBAYASHI 小林製藥 桐灰 日本製 手握式 小白兔暖暖包</div>    <div class="card-note">寒流囤貨比實體店省｜酷澎滿 $490 隔天到</div>  </a>  <div class="card-foot">    <span class="date">12/25 20:19</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-b53010e86a1ceade&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704%26traceid%3DV0-113-b53010e86a1ceade%26pt%3D0%26slot%3D2">📋 複製連結</button>      <a class="cta" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-b53010e86a1ceade&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D610476320735279%26itemId%3D212046410924032%26vendorItemId%3D356316686024704%26traceid%3DV0-113-b53010e86a1ceade%26pt%3D0%26slot%3D2" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-04" data-code="04" data-title="#04 04 除螨機 除螨機" data-platform="shopee">  <a class="card-link" href="https://s.shopee.tw/9ARBQjWmEC" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#04</span>      <span class="badge badge-shopee">蝦皮</span>            <span class="price">點看即時優惠</span>    </div>    <div class="title">除螨機</div>    <div class="card-note">租屋清潔床墊省力好物｜蝦皮點看當下頁面價</div>  </a>  <div class="card-foot">    <span class="date">12/25 11:18</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://s.shopee.tw/9ARBQjWmEC">📋 複製連結</button>      <a class="cta" href="https://s.shopee.tw/9ARBQjWmEC" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-03" data-code="03" data-title="#03 03 台塑生醫 dr&#x27;s formula 第三代 髮根強化洗髮精 洗髮精" data-platform="coupang">  <a class="card-link" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-e26ffa4987afb287&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930%26traceid%3DV0-113-e26ffa4987afb287%26pt%3D0%26slot%3D3" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#03</span>      <span class="badge badge-coupang">酷澎</span>            <span class="price">$246</span>    </div>    <div class="title">台塑生醫 Dr&#x27;s Formula 第三代 髮根強化洗髮精</div>    <div class="card-note">台灣高回購強健洗髮精｜酷澎滿 $490 隔天到</div>  </a>  <div class="card-foot">    <span class="date">12/24 20:28</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-e26ffa4987afb287&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930%26traceid%3DV0-113-e26ffa4987afb287%26pt%3D0%26slot%3D3">📋 複製連結</button>      <a class="cta" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-e26ffa4987afb287&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D257713808310276%26itemId%3D257711946022938%26vendorItemId%3D257711946022930%26traceid%3DV0-113-e26ffa4987afb287%26pt%3D0%26slot%3D3" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-02" data-code="02" data-title="#02 02 保護貼 玻璃貼 保護貼" data-platform="shopee">  <a class="card-link" href="https://s.shopee.tw/3Vmog5FjUk" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#02</span>      <span class="badge badge-shopee">蝦皮</span>            <span class="price">點看即時優惠</span>    </div>    <div class="title">保護貼 玻璃貼</div>    <div class="card-note">手機保護貼省錢補貨｜蝦皮點看當下頁面價</div>  </a>  <div class="card-foot">    <span class="date">12/24 15:02</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://s.shopee.tw/3Vmog5FjUk">📋 複製連結</button>      <a class="cta" href="https://s.shopee.tw/3Vmog5FjUk" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
+<div class="card" id="card-01" data-code="01" data-title="#01 01 咪咪貓砂 cat litter 天然 可沖馬桶 貓砂" data-platform="coupang">  <a class="card-link" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-1b5bddf97b89e7cf&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411%26traceid%3DV0-113-1b5bddf97b89e7cf%26pt%3D0%26slot%3D2" rel="noopener noreferrer">    <div class="card-top">      <span class="code-pill">#01</span>      <span class="badge badge-coupang">酷澎</span>            <span class="price">$247</span>    </div>    <div class="title">咪咪貓砂 CAT LITTER 天然 可沖馬桶</div>    <div class="card-note">可沖馬桶豆腐砂｜酷澎滿 $490 隔天到</div>  </a>  <div class="card-foot">    <span class="date">12/24 15:02</span>    <div class="foot-right">      <button type="button" class="copy-mini" data-copy="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-1b5bddf97b89e7cf&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411%26traceid%3DV0-113-1b5bddf97b89e7cf%26pt%3D0%26slot%3D2">📋 複製連結</button>      <a class="cta" href="https://coupang.onelink.me/yowQ?pid=coupang_partners&amp;c=AF7818458&amp;is_retargeting=true&amp;af_reengagement_window=7d&amp;af_c_id=AF7818458&amp;af_sub5=TWAFSDP&amp;af_click_lookback=7d&amp;af_sub4=V0-113-1b5bddf97b89e7cf&amp;deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411&amp;af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF7818458%26pageKey%3D611069810458667%26itemId%3D611069810491437%26vendorItemId%3D611069810491411%26traceid%3DV0-113-1b5bddf97b89e7cf%26pt%3D0%26slot%3D2" rel="noopener noreferrer">前往賣場 →</a>    </div>  </div></div>
     </div>
+
     <footer>
-      ※ 本頁含蝦皮／酷澎聯盟分潤連結，結帳價格與原廠賣場完全相同，感謝支持！
+      ※ 本頁含蝦皮／酷澎聯盟分潤連結（#廣告 #Coupang酷澎夥伴），結帳價格與原廠賣場完全相同，感謝支持！
     </footer>
   </div>
+  <div id="toast" class="toast">✅ 已複製連結！請貼到 Chrome / Safari 開啟</div>
+
   <script>
     const q = document.getElementById('q');
     const cards = Array.from(document.querySelectorAll('.card'));
     const btns = Array.from(document.querySelectorAll('.f-btn'));
+    const jumpBtns = Array.from(document.querySelectorAll('.code-jump'));
+    const toast = document.getElementById('toast');
     let activePlat = 'all';
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('✅ 已複製連結！貼到瀏覽器開啟最順')).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✅ 已複製連結！');
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        copyText(btn.getAttribute('data-copy') || location.href);
+      });
+    });
+
     function applyFilters() {
-      const kw = q.value.trim().toLowerCase();
+      const kw = q.value.trim().toLowerCase().replace(/^#/, '');
       cards.forEach(c => {
         const t = c.getAttribute('data-title') || '';
         const p = c.getAttribute('data-platform') || '';
@@ -146,6 +310,7 @@
         c.style.display = (okKw && okPlat) ? 'block' : 'none';
       });
     }
+
     q.addEventListener('input', applyFilters);
     btns.forEach(b => b.addEventListener('click', () => {
       btns.forEach(x => x.classList.remove('active'));
@@ -153,6 +318,58 @@
       activePlat = b.getAttribute('data-filter') || 'all';
       applyFilters();
     }));
+
+    function focusCode(code) {
+      const clean = String(code || '').replace(/^#/, '').trim();
+      if (!clean) return;
+      cards.forEach(c => c.classList.remove('highlight'));
+      const target = document.getElementById('card-' + clean);
+      if (target) {
+        activePlat = 'all';
+        q.value = '';
+        applyFilters();
+        target.classList.add('highlight');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    jumpBtns.forEach(jb => jb.addEventListener('click', () => {
+      jumpBtns.forEach(x => x.classList.remove('active'));
+      jb.classList.add('active');
+      focusCode(jb.getAttribute('data-jump'));
+    }));
+
+    // Smart In-App Browser Escape Helper (hidden on normal Chrome/Safari)
+    (function setupWebViewHelper() {
+      const ua = navigator.userAgent || '';
+      const isInApp = /Instagram|Barcelona|FBAN|FBAV|Line/i.test(ua);
+      if (!isInApp) return;
+      const bar = document.getElementById('wvBar');
+      const isAndroid = /Android/i.test(ua);
+      bar.style.display = 'block';
+      if (isAndroid) {
+        const stripped = location.href.replace(/^https?:\/\//, '');
+        const intentUrl = 'intent://' + stripped + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+        bar.innerHTML = '💡 偵測到 App 內建瀏覽器，改用 Chrome 開啟才能順利跳轉酷澎／蝦皮 App：<br><a class="wv-btn" href="' + intentUrl + '">🚀 一鍵用 Chrome 開啟</a>';
+      } else {
+        bar.innerHTML = '💡 若點賣場無法開啟 App，請點右上角「⋯」選「在 Safari 中開啟」，或先複製網址：<br><button type="button" class="wv-btn" id="copyPageBtn">📋 一鍵複製本頁網址</button>';
+        const cp = document.getElementById('copyPageBtn');
+        if (cp) cp.addEventListener('click', () => copyText(location.href));
+      }
+    })();
+
+    // Auto-highlight deep link (#07 or ?id=07 or ?q=xxx)
+    (function initDeepLink() {
+      const params = new URLSearchParams(location.search);
+      const idParam = params.get('id') || (location.hash || '').replace(/^#/, '');
+      const qParam = params.get('q');
+      if (idParam && /^\d+$/.test(idParam)) {
+        setTimeout(() => focusCode(idParam.padStart(2, '0')), 150);
+      } else if (qParam) {
+        q.value = qParam;
+        applyFilters();
+      }
+    })();
   </script>
 </body>
 </html>
